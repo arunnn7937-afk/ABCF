@@ -1,0 +1,93 @@
+local Rayfield = loadstring(game:HttpGet("https://sirius.menu/rayfield"))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Auto Buy Seeds",
+    LoadingTitle = "Loading...",
+    LoadingSubtitle = "by You",
+    ConfigurationSaving = {
+        Enabled = false
+    }
+})
+
+local Tab = Window:CreateTab("Main", 4483362458)
+
+local RS = game:GetService("ReplicatedStorage")
+
+local Toggles = {
+    Glow = false,
+    Glacier = false,
+    Starcap = false,
+    Lava = false,
+    Amethyst = false
+}
+
+local function AutoBuy(seed, price, key)
+    task.spawn(function()
+        while Toggles[key] do
+            pcall(function()
+                RS:WaitForChild("BuySeedRequest"):FireServer(seed, price)
+            end)
+            task.wait(0.1)
+        end
+    end)
+end
+
+Tab:CreateToggle({
+    Name = "Auto Glow Shroom Seed",
+    CurrentValue = false,
+    Flag = "Glow",
+    Callback = function(Value)
+        Toggles.Glow = Value
+        if Value then
+            AutoBuy("Glow Shroom Seed", 60, "Glow")
+        end
+    end
+})
+
+Tab:CreateToggle({
+    Name = "Auto Glacier Crown Seed",
+    CurrentValue = false,
+    Flag = "Glacier",
+    Callback = function(Value)
+        Toggles.Glacier = Value
+        if Value then
+            AutoBuy("Glacier Crown Seed", 150, "Glacier")
+        end
+    end
+})
+
+Tab:CreateToggle({
+    Name = "Auto Starcap Seed",
+    CurrentValue = false,
+    Flag = "Starcap",
+    Callback = function(Value)
+        Toggles.Starcap = Value
+        if Value then
+            AutoBuy("Starcap Seed", 250, "Starcap")
+        end
+    end
+})
+
+Tab:CreateToggle({
+    Name = "Auto Lava Fungus Seed",
+    CurrentValue = false,
+    Flag = "Lava",
+    Callback = function(Value)
+        Toggles.Lava = Value
+        if Value then
+            AutoBuy("Lava Fungus Seed", 0, "Lava")
+        end
+    end
+})
+
+Tab:CreateToggle({
+    Name = "Auto Amethyst Bloom Seed",
+    CurrentValue = false,
+    Flag = "Amethyst",
+    Callback = function(Value)
+        Toggles.Amethyst = Value
+        if Value then
+            AutoBuy("Amethyst Bloom Seed", 2500, "Amethyst")
+        end
+    end
+})
